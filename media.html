@@ -59,12 +59,6 @@
     .photo-dialog-count { min-width:64px; text-align:center; font:7px/1.8 "Press Start 2P",monospace; }
     .sale-promo { max-width:850px; margin:auto; text-align:center; }
     .sale-promo > p { max-width:680px; margin:0 auto 20px; font-size:24px; }
-    .sale-promo .countdown-card { width:min(100%,480px); margin-inline:auto; padding:12px; color:var(--white); background:var(--red); border:3px solid var(--white); border-radius:14px; }
-    .sale-promo .countdown-title { margin:0 0 12px; font:9px/1.8 "Press Start 2P",monospace; }
-    .countdown { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; }
-    .count-unit { padding:10px 5px; color:var(--white); background:var(--black); }
-    .count-value { display:block; font:clamp(13px,2vw,20px)/1.7 "Press Start 2P",monospace; font-variant-numeric:tabular-nums; }
-    .count-label { display:block; margin-top:4px; font:6px "Press Start 2P",monospace; }
     .sale-promo .button { width:min(100%,480px); margin-top:18px; border:3px solid var(--white); }
     .button { display:inline-flex; min-height:52px; align-items:center; justify-content:center; padding:12px 18px; border:3px solid var(--black); border-radius:12px; color:var(--white); background:var(--red); box-shadow:5px 5px 0 var(--black); text-decoration:none; text-align:center; font:8px/1.8 "Press Start 2P",monospace; }
     .button:hover,.button:focus-visible { color:var(--white); background:var(--black); }
@@ -107,7 +101,7 @@
     <nav class="nav wrap" aria-label="Main navigation">
       <a class="brand" href="index.html" aria-label="Your Class Rep home"><img src="images/Assets/YourClassRepLogo-Large.png" alt="Your Class Rep"></a>
       <div class="navlinks">
-        <a href="index.html">HOME</a><a href="cards.html">CARDS</a><a href="rules.html">RULES</a><a href="downloads.html">DOWNLOADS</a><a href="media.html" aria-current="page">MEDIA</a><a href="play.html">PLAY</a><a href="https://discord.gg/mZXwqtUXw4" target="_blank" rel="noopener noreferrer">DISCORD</a><a class="sale-nav" href="https://www.thegamecrafter.com/crowdsale/your-class-rep:-the-card-game" target="_blank" rel="noopener noreferrer">CROWD SALE</a>
+        <a href="index.html">HOME</a><a href="cards.html">CARDS</a><a href="rules.html">RULES</a><a href="downloads.html">DOWNLOADS</a><a href="media.html" aria-current="page">MEDIA</a><a href="play.html">PLAY</a><a href="https://discord.gg/mZXwqtUXw4" target="_blank" rel="noopener noreferrer">DISCORD</a><a class="sale-nav" href="https://www.thegamecrafter.com/games/your-class-rep:-the-card-game" target="_blank" rel="noopener noreferrer">BUY THE GAME</a>
       </div>
     </nav>
   </header>
@@ -153,20 +147,11 @@
         </div>
       </div>
     </section>
-    <section class="band band-dark" id="media-crowd-sale">
+    <section class="band band-dark" id="media-get-the-game">
       <div class="wrap sale-promo">
-        <div class="section-title"><h2 id="media-sale-heading">THE CROWD SALE</h2></div>
-        <p>Join the crowd sale and save on Your Class Rep. The more people join, the bigger the discount!</p>
-        <div class="countdown-card" aria-live="polite">
-          <p class="countdown-title" id="media-sale-message">LAUNCHES OCT 31</p>
-          <div class="countdown" id="media-countdown" aria-label="Countdown to the crowd sale">
-            <div class="count-unit"><span class="count-value" data-unit="days">--</span><span class="count-label">DAYS</span></div>
-            <div class="count-unit"><span class="count-value" data-unit="hours">--</span><span class="count-label">HOURS</span></div>
-            <div class="count-unit"><span class="count-value" data-unit="minutes">--</span><span class="count-label">MIN</span></div>
-            <div class="count-unit"><span class="count-value" data-unit="seconds">--</span><span class="count-label">SEC</span></div>
-          </div>
-        </div>
-        <a class="button" id="media-sale-button" href="https://www.thegamecrafter.com/crowdsale/your-class-rep:-the-card-game" target="_blank" rel="noopener noreferrer">VISIT THE CROWD SALE</a>
+        <div class="section-title"><h2>GET THE GAME</h2></div>
+        <p>Your Class Rep is available now from The Game Crafter. Bring the classroom, campaign, and election to your table!</p>
+        <a class="button" href="https://www.thegamecrafter.com/games/your-class-rep:-the-card-game" target="_blank" rel="noopener noreferrer">BUY THE GAME</a>
       </div>
     </section>
   </main>
@@ -209,39 +194,6 @@
     mediaDialog.addEventListener('click', event => {
       if (event.target === mediaDialog) mediaDialog.close();
     });
-    (() => {
-      const start = new Date('2026-10-31T00:00:00-04:00').getTime();
-      const end = new Date('2026-11-21T00:00:00-05:00').getTime();
-      const pad = value => String(value).padStart(2, '0');
-      function updateMediaCountdown() {
-        const now = Date.now();
-        let target = start;
-        let message = 'LAUNCHES OCT 31';
-        let button = 'VISIT THE CROWD SALE';
-        let heading = 'THE CROWD SALE';
-        if (now >= end) {
-          target = now;
-          message = 'CROWD SALE ENDED';
-          button = 'VIEW THE GAME';
-          heading = 'THANKS FOR JOINING THE CLASS';
-        } else if (now >= start) {
-          target = end;
-          message = 'SALE ENDS NOV 20';
-          button = 'JOIN THE CROWD SALE';
-          heading = 'THE CROWD SALE IS LIVE';
-        }
-        const remaining = Math.max(0, Math.floor((target - now) / 1000));
-        const values = { days: Math.floor(remaining / 86400), hours: Math.floor(remaining % 86400 / 3600), minutes: Math.floor(remaining % 3600 / 60), seconds: remaining % 60 };
-        document.querySelectorAll('#media-countdown [data-unit]').forEach(node => {
-          node.textContent = node.dataset.unit === 'days' ? String(values.days) : pad(values[node.dataset.unit]);
-        });
-        document.getElementById('media-sale-message').textContent = message;
-        document.getElementById('media-sale-button').textContent = button;
-        document.getElementById('media-sale-heading').textContent = heading;
-      }
-      updateMediaCountdown();
-      setInterval(updateMediaCountdown, 1000);
-    })();
     if (location.protocol === 'file:') {
       document.querySelectorAll('iframe[data-youtube-id]').forEach(frame => {
         const id = frame.dataset.youtubeId;

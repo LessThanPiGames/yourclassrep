@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Thanks for Playing | Your Class Rep</title>
-  <meta name="description" content="Thanks for playing Your Class Rep. Play again or visit the crowd sale to get the full game.">
+  <meta name="description" content="Thanks for playing Your Class Rep. Play again or get the full game from The Game Crafter.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://yourclassrep.com/play-again.html">
   <link rel="icon" type="image/png" sizes="32x32" href="images/Assets/favicon-32.png">
@@ -64,15 +64,10 @@
     .button { display:inline-flex; min-height:66px; align-items:center; justify-content:center; padding:16px 22px; color:var(--white); background:var(--red); border:3px solid var(--black); border-radius:13px; box-shadow:5px 5px 0 var(--black); text-decoration:none; font:9px/1.8 "Press Start 2P",monospace; text-align:center; }
     .button:hover,.button:focus-visible { background:var(--black); }
     .button.primary { width:min(100%,710px); margin:20px auto 0; font-size:11px; }
-    .sale-panel { max-width:760px; margin:34px auto 0; padding:22px; color:var(--white); background:var(--black); border:3px solid var(--black); border-radius:16px; }
-    .sale-panel h2 { margin:0 0 15px; font-size:clamp(13px,2.3vw,20px); line-height:1.8; }
-    .sale-message { margin:0 0 13px; font:9px/1.8 "Press Start 2P",monospace; }
-    .countdown { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
-    .count-unit { padding:12px 5px; color:var(--black); background:var(--white); border-radius:8px; }
-    .count-value { display:block; font:clamp(12px,2vw,20px)/1.8 "Press Start 2P",monospace; font-variant-numeric:tabular-nums; }
-    .count-label { display:block; margin-top:5px; font:7px/1.6 "Press Start 2P",monospace; }
-    .sale-panel p.note { margin:14px 0 0; color:#ddd; font-size:20px; }
-    .sale-panel .button { width:100%; margin-top:18px; }
+    .purchase-panel { max-width:760px; margin:34px auto 0; padding:22px; color:var(--white); background:var(--black); border:3px solid var(--black); border-radius:16px; }
+    .purchase-panel h2 { margin:0 0 15px; font-size:clamp(13px,2.3vw,20px); line-height:1.8; }
+    .purchase-panel p { margin:0; color:#ddd; font-size:22px; }
+    .purchase-panel .button { width:100%; margin-top:18px; }
     footer { padding:26px 16px; color:var(--white); background:var(--black); border-top:4px solid var(--red); text-align:center; }
     .maker-logo-link { display:block; width:min(210px,58vw); margin:0 auto 18px; }
     .maker-logo { display:block; width:100%; height:auto; }
@@ -101,9 +96,7 @@
       .thank-you-sparkles img:nth-child(21) { left:4%; }
       .thank-you-sparkles img:nth-child(22) { right:4%; }
       .button.primary { width:calc(100% - 26px); }
-      .sale-panel { margin-top:24px; padding:15px 10px; }
-      .countdown { gap:5px; }
-      .count-label { font-size:5px; }
+      .purchase-panel { margin-top:24px; padding:15px 10px; }
     }
     @media(max-width:400px) {
       .decoration-character { width:54px; }
@@ -116,7 +109,7 @@
     <nav class="nav wrap" aria-label="Main navigation">
       <a class="brand" href="index.html" aria-label="Your Class Rep home"><img src="images/Assets/YourClassRepLogo-Large.png" alt="Your Class Rep"></a>
       <div class="navlinks">
-        <a href="index.html">HOME</a><a href="cards.html">CARDS</a><a href="rules.html">RULES</a><a href="downloads.html">DOWNLOADS</a><a href="media.html">MEDIA</a><a href="play.html">PLAY</a><a class="sale-nav" href="https://www.thegamecrafter.com/crowdsale/your-class-rep:-the-card-game" target="_blank" rel="noopener noreferrer">CROWD SALE</a>
+        <a href="index.html">HOME</a><a href="cards.html">CARDS</a><a href="rules.html">RULES</a><a href="downloads.html">DOWNLOADS</a><a href="media.html">MEDIA</a><a href="play.html">PLAY</a><a class="sale-nav" href="https://www.thegamecrafter.com/games/your-class-rep:-the-card-game" target="_blank" rel="noopener noreferrer">BUY THE GAME</a>
       </div>
     </nav>
   </header>
@@ -154,17 +147,10 @@
         <div class="stars"><img src="images/Assets/RedStar.png" alt=""><h1>THANKS FOR PLAYING!</h1><img src="images/Assets/RedStar.png" alt=""></div>
         <a class="button primary" href="play.html">PLAY AGAIN</a>
         <p id="thanks-copy">The game is even more fun when you play with a friend! LessThanPi Art is a small one-man development studio. If you enjoyed the game, please consider sharing this project. It helps more than you know!</p>
-        <section class="sale-panel" aria-live="polite">
-          <h2 id="sale-heading">THE CROWD SALE</h2>
-          <p class="sale-message" id="sale-message">LAUNCHES OCT 31</p>
-          <div class="countdown" id="sale-countdown" aria-label="Countdown to the Your Class Rep crowd sale">
-            <div class="count-unit"><span class="count-value" data-unit="days">0</span><span class="count-label">DAYS</span></div>
-            <div class="count-unit"><span class="count-value" data-unit="hours">00</span><span class="count-label">HOURS</span></div>
-            <div class="count-unit"><span class="count-value" data-unit="minutes">00</span><span class="count-label">MINUTES</span></div>
-            <div class="count-unit"><span class="count-value" data-unit="seconds">00</span><span class="count-label">SECONDS</span></div>
-          </div>
-          <p class="note" id="sale-note">Join the crowd sale and save on Your Class Rep. The more people join, the bigger the discount!</p>
-          <a class="button" id="sale-button" href="https://www.thegamecrafter.com/crowdsale/your-class-rep:-the-card-game" target="_blank" rel="noopener noreferrer">VISIT THE CROWD SALE</a>
+        <section class="purchase-panel">
+          <h2>GET YOUR CLASS REP</h2>
+          <p>Your Class Rep is available now from The Game Crafter. Bring the game to your table!</p>
+          <a class="button" href="https://www.thegamecrafter.com/games/your-class-rep:-the-card-game" target="_blank" rel="noopener noreferrer">BUY THE GAME</a>
         </section>
       </div>
     </section>
@@ -174,43 +160,5 @@
     <span>YOUR CLASS REP · GAMES, COMICS &amp; MORE</span><br><br><a href="https://discord.gg/mZXwqtUXw4" target="_blank" rel="noopener noreferrer">JOIN THE DISCORD</a>
     <small class="legal">© 2026 LessThanPi Art. Your Class Rep, including its name, characters, artwork, and game materials, is the property of LessThanPi Art. All rights reserved.</small>
   </footer>
-  <script>
-    (() => {
-      // Keep these dates and messages in sync with the Home page countdown.
-      const start = new Date('2026-10-31T00:00:00-04:00').getTime();
-      const end = new Date('2026-11-21T00:00:00-05:00').getTime();
-      const fmt = value => String(value).padStart(2, '0');
-      function update() {
-        const now = Date.now();
-        let target = start;
-        let message = 'LAUNCHES OCT 31';
-        let button = 'VISIT THE CROWD SALE';
-        let heading = 'THE CROWD SALE';
-        let note = 'Join the crowd sale and save on Your Class Rep. The more people join, the bigger the discount!';
-        if (now >= end) {
-          target = now;
-          message = 'CROWD SALE ENDED';
-          button = 'VIEW THE GAME';
-          heading = 'THANKS FOR JOINING THE CLASS';
-          note = 'The crowd sale has ended. Visit to see the game and find out what comes next.';
-        } else if (now >= start) {
-          target = end;
-          message = 'SALE ENDS NOV 20';
-          button = 'JOIN THE CROWD SALE';
-          heading = 'THE CROWD SALE IS LIVE';
-          note = 'The crowd sale is live now. Join in and help bring Your Class Rep to your table.';
-        }
-        const remaining = Math.max(0, Math.floor((target - now) / 1000));
-        const values = {days:Math.floor(remaining / 86400),hours:Math.floor(remaining % 86400 / 3600),minutes:Math.floor(remaining % 3600 / 60),seconds:remaining % 60};
-        document.querySelectorAll('#sale-countdown [data-unit]').forEach(node => node.textContent = node.dataset.unit === 'days' ? String(values.days) : fmt(values[node.dataset.unit]));
-        document.getElementById('sale-message').textContent = message;
-        document.getElementById('sale-heading').textContent = heading;
-        document.getElementById('sale-note').textContent = note;
-        document.getElementById('sale-button').textContent = button;
-      }
-      update();
-      setInterval(update, 1000);
-    })();
-  </script>
 </body>
 </html>
